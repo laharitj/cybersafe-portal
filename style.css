@@ -410,7 +410,7 @@ nav a.active::after { opacity: 1; transform: scaleX(1); }
 
 .banking-hero {
   position: relative;
-  min-height: 470px;
+  min-height: calc(100svh - 72px);
   isolation: isolate;
 }
 
@@ -499,9 +499,59 @@ nav a.active::after { opacity: 1; transform: scaleX(1); }
   animation-duration: 15s;
 }
 
+.security-satellite-orbit {
+  position: absolute;
+  z-index: 2;
+  width: min(76%, 290px);
+  aspect-ratio: 1;
+  border: 1px dashed rgba(105, 215, 198, .32);
+  border-radius: 50%;
+  animation: satellite-orbit 12s linear infinite;
+}
+
+.security-satellite-orbit::before,
+.security-satellite-orbit::after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9cefe0;
+  box-shadow: 0 0 12px rgba(105, 215, 198, .8);
+  content: "";
+}
+
+.security-satellite-orbit::before { top: 17%; right: 12%; }
+.security-satellite-orbit::after { bottom: 11%; left: 18%; width: 3px; height: 3px; }
+
 .bank-building,
-.art-shield,
 .art-caption { transform: translateZ(24px); }
+
+.art-shield {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #8cecdf;
+  border-radius: 50%;
+  place-items: center;
+  background: radial-gradient(circle at 35% 25%, #1c6570, #103846 72%);
+  box-shadow: 0 0 24px rgba(105, 215, 198, .42), inset 0 0 12px rgba(105, 215, 198, .22);
+  color: #a4fff0;
+  font-size: 1.4rem;
+  transform: translateX(-50%) translateZ(24px);
+  animation: satellite-counter-orbit 12s linear infinite;
+}
+
+.hero-action-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  padding-bottom: 36px;
+}
+
+.hero-action-row .hero-links { justify-content: center; }
 
 .method-card,
 .learning-card,
@@ -567,4 +617,24 @@ footer {
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes satellite-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes satellite-counter-orbit {
+  to { transform: translateX(-50%) translateZ(24px) rotate(-360deg); }
+}
+
+@media (max-width: 620px) {
+  .banking-hero { min-height: 0; }
+  .security-satellite-orbit { width: min(76%, 190px); }
+  .art-shield { top: -17px; width: 42px; height: 42px; }
+  .hero-action-row { justify-content: flex-start; padding-top: 0; padding-bottom: 28px; }
+  .hero-action-row .hero-links { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready { opacity: 1; transform: none; }
 }

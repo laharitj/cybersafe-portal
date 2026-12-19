@@ -664,7 +664,7 @@ function initializeImmersiveUI() {
 
   bindTilt();
 
-  const revealTargets = ".method-card,.learning-card,.challenge-segment-card,.progress-card,.help-card";
+  const revealTargets = ".hero-action-row,.learning-methods .section-title,.method-card,.learning-card,.challenge-segment-card,.progress-card,.help-card";
   const revealObserver = "IntersectionObserver" in window
     ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
